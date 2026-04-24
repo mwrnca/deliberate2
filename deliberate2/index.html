@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <header class="header">
+                <!-- <img src="logo.jpeg" alt="Logo" class="logo"> 
+                <button href="index.html">HOME</button>
+                <button href="stats.html">STATS</button>
+                <button href="profile.html">PROFILE</button>
+                 button i<d="newDeliberateForm">+ NEW DELIBERATE</button> -->
+                 <h1>MAKE THE DELIBERATION</h1>
+    </header>
+
+    <!-- <div class="home-1" id="landingThing">
+        <h1>DELIBERATE</h1>
+    </div> -->
+
+    <div id="screen-home" class="screen">
+    <div class="card">
+
+      <h1 class="subtitle">Collect opinions on any topic — anonymously or not.</h1>
+
+      <!-- CREATE ROOM FORM -->
+      <label for="input-topic">Discussion topic</label>
+      <input type="text" id="input-topic" placeholder="e.g. Should we switch to a 4-day work week?" />
+
+      <label for="input-host-name" style="margin-top:16px">Your name (as host)</label>
+      <input type="text" id="input-host-name" placeholder="Your name" />
+
+      <button class="btn btn-primary" id="btn-create">Create Room</button>
+
+      <div class="divider">JOIN ROOM:</div>
+
+      <!-- JOIN ROOM FORM -->
+      <label for="input-join-code">Room code</label>
+      <input type="text" id="input-join-code" placeholder="e.g. A3F9K2"
+             style="text-transform:uppercase; font-family: var(--mono); letter-spacing:3px" />
+
+      <label for="input-join-name" style="margin-top:16px">Your name</label>
+      <input type="text" id="input-join-name" placeholder="Your name (or leave blank to be anonymous)" />
+
+      <button class="btn btn-primary btn-outline" id="btn-join"
+              style="background: rgb(35, 111, 35); color: white; border-color:var(--accent)">
+        Join Room
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCREEN 2: ROOM — view & post opinions
+  ════════════════════════════════════════════════════════ -->
+  <div id="screen-room" class="screen hidden">
+    <div class="card">
+
+      <!-- top bar: topic + code + actions -->
+      <div class="room-header">
+        <div>
+          <div class="topic-label">Topic</div>
+          <h2 id="room-topic-display" style="margin:0"></h2>
+        </div>
+        <!-- clicking this copies the join link -->
+        <div class="room-code-display no-print" id="room-code-display"
+             title="Click to copy join link">
+          Code: <span id="room-code-label"></span>
+        </div>
+      </div>
+
+      <!-- POST OPINION FORM -->
+      <div id="post-form" class="no-print">
+        <label for="input-opinion">Your opinion</label>
+        <textarea id="input-opinion" placeholder="Share your thoughts..."></textarea>
+
+        <!-- Anonymous toggle -->
+        <div class="toggle-row">
+          <label class="toggle">
+            <input type="checkbox" id="toggle-anon" />
+            <span class="slider"></span>
+          </label>
+          <span id="toggle-label">Post as: <strong id="posting-as-name"></strong></span>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:8px">
+          <button class="btn btn-primary" id="btn-post" style="margin:0">Post Opinion</button>
+          <button class="btn btn-outline btn-small no-print" id="btn-pdf">⬇ Save as PDF</button>
+          <button class="btn btn-outline btn-small btn-danger no-print" id="btn-leave">Leave</button>
+        </div>
+      </div>
+
+      <!-- OPINIONS LIST -->
+      <div id="opinions-list">
+        <div class="empty-state" id="empty-state">
+          No opinions yet. Be the first to share.
+        </div>
+      </div>
+
+      <p class="expiry-note no-print">💬 This room's data is deleted after 7 days.</p>
+    </div>
+  </div>
+
+  <!-- TOAST notification -->
+  <div id="toast">Link copied!</div>
+</section>
+
+<footer>
+    <!--<div class="footer-container">
+        <h3>Follow and contact us on social media:</h3>
+            <a href="#" target="_blank"><img src="instagram.jpeg" alt="Facebook"></a>
+            <a href="#" target="_blank"><img src="twitter.jpeg" alt="Twitter"></a>
+            <a href="#" target="_blank"><img src="whatsapp.jpeg" alt="Instagram"></a>
+    </div>-->
+
+    <div class="donations-text">
+      <h3>FUNDS ARE REQUIRED TO HELP IN THE RUNNING AND MAINTENANCE OF THE PLATFORM</h3>
+      <h3>PLEASE CONSIDER MAKING A DONATION</h3>
+    </div>
+
+    <h3 class="donate">Make a Donation</h3>
+
+    <div class="footer-container">
+        <!-- <h3>Follow and contact us on social media:</h3>-->
+            <a href="#" target="_blank"><img src="instagram.jpeg" alt="Facebook"></a>
+            <a href="#" target="_blank"><img src="twitter.jpeg" alt="Twitter"></a>
+            <a href="#" target="_blank"><img src="whatsapp.jpeg" alt="Instagram"></a>
+        </div> 
+
+    <div class="footer-container">
+
+        <p>&copy; 2024 Deliberate. All rights reserved.</p>
+    </div>
+
+
+    
+
+</footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
