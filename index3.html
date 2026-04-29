@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpinionRoom</title>
+  <link rel="stylesheet" href="index3.css">
+</head>
+<body>
+    <!--<header class="header">
+                <img src="logo.jpeg" alt="Logo" class="logo"> 
+                <button class="btn1" id="statsBtn">STATS</button>
+                <button class="btn2" id="homeBtn">HOME</button>
+                <button class="btn1" id="profileBtn">PROFILE</button>
+                <button class="btn2" id="newDeliberateForm">+ NEW DELIBERATE</button> 
+    </header>
+
+    <button class="home-1" id="landingThing">
+        <h1>+ NEW DELIBERATE</h1>
+    </button>-->
+
+    <button class="home-1">
+        <h1>DELIBERATE</h1>
+    </button>
+
+  <!-- ═══════════════════════════════════════════════════
+       MONTHLY REMINDER BANNER
+       Shown fixed at top when 30 days have passed since
+       the last stats download (or since first room was made).
+  ════════════════════════════════════════════════════ -->
+  <div id="reminder-banner" class="hidden">
+    <span>
+      📥 <strong>Monthly reminder:</strong>
+      It's been 30+ days — please download your stats before they're deleted.
+    </span>
+    <div style="display:flex; gap:8px;">
+      <button id="btn-reminder-download">Download Stats</button>
+      <button id="btn-reminder-dismiss">✕</button>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN 1 — HOME
+  ════════════════════════════════════════════════════ -->
+  <div id="screen-home" class="screen">
+    <div class="card">
+      <h1>OpinionRoom</h1>
+      <p class="subtitle">Collect opinions on any topic — anonymously or not.</p>
+
+      <label for="input-topic">Discussion topic</label>
+      <input type="text" id="input-topic"
+             placeholder="e.g. Should we switch to a 4-day work week?" />
+
+      <label for="input-host-name" style="margin-top:16px">Your name (as host)</label>
+      <input type="text" id="input-host-name" placeholder="Your name" />
+
+      <button class="btn btn-primary" id="btn-create">Create Room</button>
+
+      <div class="divider">or join an existing room</div>
+
+      <label for="input-join-code">Room code</label>
+      <input type="text" id="input-join-code" placeholder="e.g. A3F9K2"
+             style="text-transform:uppercase; font-family:var(--mono); letter-spacing:3px" />
+
+      <label for="input-join-name" style="margin-top:16px">Your name</label>
+      <input type="text" id="input-join-name"
+             placeholder="Your name (or leave blank to be anonymous)" />
+
+      <button class="btn btn-accent-outline" id="btn-join">Join Room</button>
+
+      <div class="divider">your history</div>
+
+      <!-- Small link to stats screen -->
+      <button class="btn btn-outline btn-small"
+              style="width:100%"
+              id="btn-view-stats">
+        📊 View Deliberation Stats
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN 2 — ROOM
+  ════════════════════════════════════════════════════ -->
+  <div id="screen-room" class="screen hidden">
+    <div class="card">
+
+      <div class="room-header">
+        <div>
+          <div class="topic-label">Topic</div>
+          <h2 id="room-topic-display" style="margin:0"></h2>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px">
+          <div class="room-code-display no-print"
+               id="room-code-display" title="Click to copy join link">
+            Code: <span id="room-code-label"></span>
+          </div>
+          <!-- Live sync indicator -->
+          <div class="live-badge no-print">
+            <div class="live-dot"></div> Live
+          </div>
+        </div>
+      </div>
+
+      <!-- POST FORM -->
+      <div id="post-form" class="no-print">
+        <label for="input-opinion">Your opinion</label>
+        <textarea id="input-opinion" placeholder="Share your thoughts..."></textarea>
+
+        <div class="toggle-row">
+          <label class="toggle">
+            <input type="checkbox" id="toggle-anon" />
+            <span class="slider"></span>
+          </label>
+          <span>Post as: <strong id="posting-as-name"></strong></span>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap">
+          <button class="btn btn-primary" id="btn-post"
+                  style="margin:0; flex:1">Post Opinion</button>
+          <button class="btn btn-outline btn-small no-print"
+                  id="btn-pdf">⬇ Save PDF</button>
+          <button class="btn btn-outline btn-small btn-danger no-print"
+                  id="btn-leave">Leave</button>
+        </div>
+      </div>
+
+      <!-- Participant count — updates live -->
+      <div style="margin-top:20px; font-size:13px; color:var(--muted)"
+           id="participant-line"></div>
+
+      <!-- Opinions render here -->
+      <div id="opinions-list">
+        <div class="empty-state" id="empty-state">
+          No opinions yet. Be the first to share.
+        </div>
+      </div>
+
+      <p class="expiry-note no-print">
+        💬 Room data is deleted after 7 days. Download PDF to keep a copy.
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN 3 — STATS
+       Shows every deliberation ever held, with counts.
+  ════════════════════════════════════════════════════ -->
+  <div id="screen-stats" class="screen hidden">
+    <div class="card">
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px">
+        <h2 style="margin:0">📊 Deliberation Stats</h2>
+        <button class="btn btn-outline btn-small" id="btn-back-home">← Back</button>
+      </div>
+
+      <!-- Three top-line numbers -->
+      <div class="stats-summary">
+        <div class="stat-box">
+          <div class="stat-number" id="stat-total-rooms">0</div>
+          <div class="stat-label">DELIBERATIONS</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="stat-total-participants">0</div>
+          <div class="stat-label">PARTICIPANTS</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="stat-total-opinions">0</div>
+          <div class="stat-label">OPINIONS</div>
+        </div>
+      </div>
+
+      <!-- One row per past deliberation -->
+      <div id="delib-list">
+        <div class="empty-state">No deliberations yet. Create a room to get started.</div>
+      </div>
+
+      <!-- Download & delete controls -->
+      <div style="display:flex; gap:8px; margin-top:24px; flex-wrap:wrap">
+        <button class="btn btn-gold btn-small" style="flex:1" id="btn-download-stats">
+          ⬇ Download Stats (JSON)
+        </button>
+        <button class="btn btn-outline btn-small btn-danger" id="btn-clear-stats">
+          🗑 Clear All Data
+        </button>
+      </div>
+
+      <p class="expiry-note" style="margin-top:12px">
+        Stats older than 30 days are automatically deleted after your monthly download.
+      </p>
+    </div>
+  </div>
+
+
+  <!-- Toast -->
+  <div id="toast">Copied!</div>
+
+<footer>
+
+  <div class="footer-container">
+        <p>&copy; 2024 Deliberate. All rights reserved.</p>
+    </div>
+
+</footer>
+
+
+  <script src="index3.js"></script>
+</body>
+</html>
