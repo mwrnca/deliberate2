@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oi&display=swap" rel="stylesheet">
   <title>OpinionRoom</title>
   <link rel="stylesheet" href="index3.css">
 </head>
 <body>
-    <!--<header class="header">
-                <img src="logo.jpeg" alt="Logo" class="logo"> 
+  <section class="encapsulate">
+    <header class="header">
                 <button class="btn1" id="statsBtn">STATS</button>
                 <button class="btn2" id="homeBtn">HOME</button>
-                <button class="btn1" id="profileBtn">PROFILE</button>
-                <button class="btn2" id="newDeliberateForm">+ NEW DELIBERATE</button> 
+                <button class="btn1" id="profileBtn">SUPPORT</button>
     </header>
 
-    <button class="home-1" id="landingThing">
-        <h1>+ NEW DELIBERATE</h1>
-    </button>-->
-
-    <button class="home-1">
-        <h1>DELIBERATE</h1>
-    </button>
+<div id="main-area">
+  <button class="home-1-btn" id="landingThing">
+      <h1 class="home-1">+ NEW DELIBERATE</h1>
+  </button>
 
   <!-- ═══════════════════════════════════════════════════
        MONTHLY REMINDER BANNER
@@ -72,11 +71,11 @@
       <div class="divider">your history</div>
 
       <!-- Small link to stats screen -->
-      <button class="btn btn-outline btn-small"
+      <!-- <button class="btn btn-outline btn-small"
               style="width:100%"
               id="btn-view-stats">
         📊 View Deliberation Stats
-      </button>
+      </button> -->
     </div>
   </div>
 
@@ -155,7 +154,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px">
         <h2 style="margin:0">📊 Deliberation Stats</h2>
         <button class="btn btn-outline btn-small" id="btn-back-home">← Back</button>
-      </div>
+      </div> 
 
       <!-- Three top-line numbers -->
       <div class="stats-summary">
@@ -193,19 +192,133 @@
       </p>
     </div>
   </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+     SCREEN 4 — DONATIONS
+════════════════════════════════════════════════════ -->
+<div id="screen-donate" class="screen hidden">
+  <div class="card">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+      <h2 style="margin:0">💛 Support Deliberate</h2>
+      <button class="btn btn-outline btn-small" id="btn-back-home-donate">← Back</button>
+    </div>
+    <p class="subtitle">If this tool has been useful to you, consider buying me a coffee. Every contribution keeps this running.</p>
+
+    <!-- M-Pesa -->
+    <div class="donate-card" id="card-mpesa">
+      <div class="donate-card-header">
+        <span class="donate-icon">📱</span>
+        <div>
+          <div class="donate-title">M-Pesa</div>
+          <div class="donate-sub">Send via Safaricom</div>
+        </div>
+        <button class="donate-toggle">Show details</button>
+      </div>
+      <div class="donate-details hidden">
+        <div class="donate-detail-row">
+          <span>Paybill / Till No.</span>
+          <span class="donate-value" data-copy="YOUR_MPESA_NUMBER">YOUR_MPESA_NUMBER</span>
+        </div>
+        <div class="donate-detail-row">
+          <span>Account Name</span>
+          <span class="donate-value">YOUR NAME</span>
+        </div>
+        <p class="donate-note">Open M-Pesa → Send Money → Enter till number above. Use your name as the account reference.</p>
+        <button class="btn btn-primary donate-copy-btn" data-copy="YOUR_MPESA_NUMBER">Copy Number</button>
+      </div>
+    </div>
+
+<div>
+<div>
+    <!-- PayPal -->
+    <div class="donate-card" id="card-paypal">
+      <div class="donate-card-header">
+        <span class="donate-icon">🅿️</span>
+        <div>
+          <div class="donate-title">PayPal</div>
+          <div class="donate-sub">Send internationally</div>
+        </div>
+        <button class="donate-toggle">Show details</button>
+      </div>
+      <div class="donate-details hidden">
+        <div class="donate-detail-row">
+          <span>PayPal email</span>
+          <span class="donate-value" data-copy="your@email.com">your@email.com</span>
+        </div>
+        <p class="donate-note">Go to paypal.com → Send & Request → enter the email above. Mark it as "Friends & Family" to avoid fees.</p>
+        <button class="btn btn-primary donate-copy-btn" data-copy="your@email.com">Copy Email</button>
+      </div>
+    </div>
+
+    <!-- Stripe / Card -->
+    <div class="donate-card" id="card-stripe">
+      <div class="donate-card-header">
+        <span class="donate-icon">💳</span>
+        <div>
+          <div class="donate-title">Card / Stripe</div>
+          <div class="donate-sub">Visa, Mastercard, etc.</div>
+        </div>
+        <button class="donate-toggle">Show details</button>
+      </div>
+      <div class="donate-details hidden">
+        <p class="donate-note">Click the button below to go to a secure Stripe payment page. All major cards accepted.</p>
+        <a href="YOUR_STRIPE_PAYMENT_LINK" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none; display:block; text-align:center; margin-top:8px">
+          Pay with Card →
+        </a>
+      </div>
+    </div>
+
+    <!-- Bank Transfer -->
+    <div class="donate-card" id="card-bank">
+      <div class="donate-card-header">
+        <span class="donate-icon">🏦</span>
+        <div>
+          <div class="donate-title">Bank Transfer</div>
+          <div class="donate-sub">Direct deposit</div>
+        </div>
+        <button class="donate-toggle">Show details</button>
+      </div>
+      <div class="donate-details hidden">
+        <div class="donate-detail-row">
+          <span>Bank</span>
+          <span class="donate-value">YOUR BANK NAME</span>
+        </div>
+        <div class="donate-detail-row">
+          <span>Account Name</span>
+          <span class="donate-value">YOUR NAME</span>
+        </div>
+        <div class="donate-detail-row">
+          <span>Account No.</span>
+          <span class="donate-value" data-copy="YOUR_ACCOUNT_NUMBER">YOUR_ACCOUNT_NUMBER</span>
+        </div>
+        <div class="donate-detail-row">
+          <span>Branch Code</span>
+          <span class="donate-value" data-copy="YOUR_BRANCH_CODE">YOUR_BRANCH_CODE</span>
+        </div>
+        <button class="btn btn-primary donate-copy-btn" data-copy="YOUR_ACCOUNT_NUMBER">Copy Account No.</button>
+      </div>
+    </div>
+
+    <p class="expiry-note" style="margin-top:24px">🙏 Thank you for keeping this tool alive.</p>
+  </div>
+</div>
 
 
   <!-- Toast -->
   <div id="toast">Copied!</div>
 
-<footer>
+
+</section>
+
+   <footer>
 
   <div class="footer-container">
         <p>&copy; 2024 Deliberate. All rights reserved.</p>
     </div>
 
 </footer>
-
 
   <script src="index3.js"></script>
 </body>
